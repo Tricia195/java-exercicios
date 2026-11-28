@@ -1,0 +1,374 @@
+import java.util.Random;
+import java.util.Scanner;
+public class Main
+{
+    public static void registroVendas(){
+        var teclado = new Scanner(System.in);
+        float [][] vendas = new float[7][3];
+        final int p1 = 0, p2 = 1, p3 = 2;
+        float[] totalDia = new float[7];
+        float[] totalProduto = new float[3];
+        float faturamentoSemana = 0;
+        
+        for(var x=0; x<7; x++) {
+            System.out.println("Informe as vendas do produto 1:" + x);
+            vendas[x][p1]  = teclado.nextFloat();
+            System.out.println("Informe as vendas do produto 2:" + x);
+            vendas[x][p2]  = teclado.nextFloat();
+            System.out.println("Informe as vendas do produto 3:" + x);
+            vendas[x][p3]  = teclado.nextFloat();
+            
+            totalDia[x] = vendas[x][p1] + vendas[x][p2] + vendas[x][p3];
+            totalProduto[p1] += vendas[x][p1];
+            totalProduto[p2] += vendas[x][p2];
+            totalProduto[p3] += vendas[x][p3];
+        }
+        
+        for(var x=0; x<7; x++){
+            faturamentoSemana += totalDia[x];
+        }
+        
+        float maiorProduto = totalProduto[p1]; //guarda o p1 como maior produto encontrado para comparar depois
+        int produto = p1; //guarda a posição do maior produto
+        
+        if(totalProduto[p2]> maiorProduto){
+            maiorProduto = totalProduto[p2];
+            produto = p2;
+        }
+
+        if(totalProduto[p3]> maiorProduto){
+            maiorProduto = totalProduto[p3];
+            produto = p3;
+        }
+        
+        float maiorDia = totalDia[0];
+        int dia = 0;
+        
+        for(var x=1; x<7; x++){
+            if(totalDia[x] > maiorDia){
+                maiorDia = totalDia[x];
+                dia = x;
+            }
+        }
+        
+        System.out.println("Produto com maior faturamento:" +(produto+1));
+        System.out.println("Dia com maior volume de vendas:" +(dia+1));
+        System.out.println("Faturamento total da semana:" +(faturamentoSemana));
+    }
+
+    public static void controleVagas(){
+        var teclado = new Scanner(System.in);
+        float[][] vagas = new float[5][10];
+        float[] fileiraVagas = new float[5];
+        final int livre = 0, ocupada = 1;
+
+        for(var x=0; x<5; x++){
+            System.out.println("fileira: " +(x+1));
+            for(var y=0; y<10; y++){
+                System.out.println("Vaga " +(y+1) + " (0 - livre, 1 - ocupada):");
+                vagas[x][y] = teclado.nextFloat();
+            }
+        }
+        System.out.println("Mapa do estacionamento");
+        for(var x=0; x<5;x++){
+            System.out.println("Fileira " +(x+1));
+            for(var y=0; y<10; y++){
+                if(vagas[x][y] == livre){
+                    System.out.println("livre ");
+                } else {
+                    System.out.println("ocupada ");
+                }
+            }
+            System.out.println();
+        }
+        System.out.println("Informe a fileira:");
+        int fileira = teclado.nextInt();
+        System.out.println("Informe a vaga:");
+        int vaga = teclado.nextInt();
+        System.out.println("Informe o novo estado:");
+        int estado = teclado.nextInt();
+
+        if(fileira >= 1 && fileira <= 5 && vaga >= 1 && vaga <=10 && (estado == livre || estado == ocupada)){
+            vagas[fileira-1][vaga-1] = estado;
+            System.out.println("Mapa do estacionamento atualizado");
+            for(var x=0; x<5; x++){
+                System.out.print("Fileira "+(x+1)+": ");
+
+                for(var y=0; y<10; y++){
+                    if(vagas[x][y] == livre){
+                    System.out.print("Livre ");
+                    }else{
+                System.out.print("Ocupado ");
+        }
+    }
+    System.out.println();
+}
+        } else {
+            System.out.println("Dados inválidos");
+        }
+
+        int vagasLivres = 0;
+        int vagasOcupadas = 0;
+
+        for(var x=0; x<5; x++){
+            for(var y=0; y<10; y++){
+                if(vagas[x][y] == livre){
+                    vagasLivres++;
+                } else {
+                    vagasOcupadas++;
+                    fileiraVagas[x]++;
+                }
+            }
+        }
+        float maiorFileira = fileiraVagas[0];
+        int fileiraMaior = 0;
+
+        for(var x=1; x<5; x++){
+            if(fileiraVagas[x] > maiorFileira){
+                maiorFileira = fileiraVagas[x];
+                fileiraMaior = x;
+            }
+        }
+
+
+        System.out.println("Total de vagas livres: " + vagasLivres);
+        System.out.println("Total de vagas ocupadas: " + vagasOcupadas);
+        System.out.println("Fileira com mais vagas ocupadas: " + (fileiraMaior+1));
+    }
+
+
+
+public static void controleEstoque() {
+    int[][] estoque = new int[10][4];
+    int[] totalProduto = new int[10];
+    int[] totalDeposito = new int[4];
+
+    var teclado = new Scanner(System.in);
+
+    for(var x=0; x<10; x++){
+        System.out.println("\nProduto "+(x+1));
+
+        for(var y=0; y<4; y++){
+            System.out.println("Informe o estoque do deposito "+(y+1)+":");
+            estoque[x][y] = teclado.nextInt();
+
+            totalProduto[x] += estoque[x][y];
+            totalDeposito[y] += estoque[x][y];
+        }
+    }
+
+    System.out.println("ESTOQUE DOS PRODUTOS");
+    for(var x=0; x<10; x++){
+        System.out.print("Produto "+(x+1)+": ");
+        for(var y=0; y<4; y++){
+            System.out.print(estoque[x][y]+" ");
+        }
+        System.out.println();
+    }
+
+    System.out.println("TOTAL POR PRODUTO");
+    for(var x=0; x<10; x++){
+        System.out.println("Produto "+(x+1)+": "+totalProduto[x]);
+    }
+    System.out.println("TOTAL POR DEPOSITO");
+
+    for(var x=0; x<4; x++){
+        System.out.println("Deposito "+(x+1)+": "+totalDeposito[x]);
+    }
+
+    int maiorProduto = totalProduto[0];
+    int produto = 0;
+
+    for(var x=1; x<10; x++){
+        if(totalProduto[x] > maiorProduto){
+            maiorProduto = totalProduto[x];
+            produto = x;
+        }
+    }
+
+    int maiorDeposito = totalDeposito[0];
+    int deposito = 0;
+
+    for(var x=1; x<4; x++){
+        if(totalDeposito[x] > maiorDeposito){
+            maiorDeposito = totalDeposito[x];
+            deposito = x;
+        }
+    }
+
+    System.out.println("\nProduto com maior estoque: Produto "+(produto+1));
+    System.out.println("Quantidade armazenada: "+maiorProduto);
+    System.out.println("Deposito com maior estoque: Deposito "+(deposito+1));
+    System.out.println("Quantidade armazenada: "+maiorDeposito);
+
+}
+
+
+public static void competicaoSaltos() {
+    float[][] saltos = new float[10][3];
+    float[] melhorSalto = new float[10];
+    float[] mediaSaltos = new float[10];
+    int[] atleta = new int[10];
+    var teclado = new Scanner(System.in);
+
+    for(var x=0; x<10; x++){
+        System.out.println("Atleta "+(x+1));
+        float soma = 0;
+        melhorSalto[x] = 0;
+
+        for(var y=0; y<3; y++){
+            System.out.println("Informe a distancia da tentativa "+(y+1)+":");
+            saltos[x][y] = teclado.nextFloat();
+            soma += saltos[x][y];
+
+            if(saltos[x][y] > melhorSalto[x]){
+                melhorSalto[x] = saltos[x][y];
+            }
+        }
+
+        mediaSaltos[x] = soma / 3;
+        atleta[x] = x+1;
+    }
+
+    System.out.println("Melhor salto por atleta");
+    for(var x=0; x<10; x++){
+        System.out.println("Atleta "+(x+1)+": "+melhorSalto[x]);
+    }
+
+    System.out.println("Média de saltos");
+    for(var x=0; x<10; x++){
+        System.out.println("Atleta "+(x+1)+": "+mediaSaltos[x]);
+    }
+    int campeao = 0;
+
+    for(var x=1; x<10; x++){
+        if(melhorSalto[x] > melhorSalto[campeao]){
+            campeao = x;
+        }
+    }
+
+    System.out.println("Campeão da competição");
+    System.out.println("Atleta: "+(campeao+1));
+    System.out.println("Melhor salto: "+melhorSalto[campeao]);
+
+    for(var x=0; x<9; x++){
+        for(var y=x+1; y<10; y++){
+            if(melhorSalto[y] > melhorSalto[x]){
+                float atual = melhorSalto[x];
+                melhorSalto[x] = melhorSalto[y];
+                melhorSalto[y] = atual;
+
+                int auxAtleta = atleta[x];
+                atleta[x] = atleta[y];
+                atleta[y] = auxAtleta;
+            }
+        }
+    }
+
+    System.out.println("Ranking dos atletas");
+    for(var x=0; x<10; x++){
+        System.out.println((x+1)+" lugar - Atleta "+atleta[x]+": "+melhorSalto[x]);
+    }
+}
+
+
+public static void cinema(){
+    var teclado = new Scanner(System.in);
+    int[][] cadeiras = new int[8][6];
+    int ocupadas = 0;
+    final int livre = 0, ocupada = 1;
+    int opcao;
+
+    do{
+        System.out.println("Controle do cinema");
+        System.out.println("1 - Exibir mapa das cadeiras");
+        System.out.println("2 - Reservar cadeira");
+        System.out.println("3 - Cancelar reserva");
+        System.out.println("4 - Taxa de ocupacao");
+        System.out.println("5 - Lugares disponiveis");
+        System.out.println("0 - Sair");
+        System.out.println("Escolha uma opcao:");
+        opcao = teclado.nextInt();
+
+        switch(opcao){
+
+            case 1:
+                System.out.println("Mapa do cinema");
+                for(var x=0; x<8; x++){
+                    System.out.print("Fileira "+(x+1)+": ");
+                    for(var y=0; y<6; y++){
+                        if(cadeiras[x][y] == livre){
+                            System.out.print("Livre ");
+                        }else{
+                            System.out.print("Ocupada ");
+                        }
+                    }
+                    System.out.println();
+                }
+                break;
+
+            case 2:
+                System.out.println("Informe a fileira:");
+                int fileira = teclado.nextInt();
+                System.out.println("Informe a cadeira:");
+                int cadeira = teclado.nextInt();
+
+                if(fileira >= 1 && fileira <= 8 && cadeira >= 1 && cadeira <= 6){
+                    if(cadeiras[fileira-1][cadeira-1] == livre){//utiliza o -1 para acessar a posição correta
+                        cadeiras[fileira-1][cadeira-1] = ocupada;
+                        ocupadas++;
+                        System.out.println("Reserva realizada!");
+                    }else{
+                        System.out.println("Essa cadeira ja esta ocupada!");
+                    }
+                }else{
+                    System.out.println("Dados invalidos!");
+                }
+                break;
+
+            case 3:
+                System.out.println("Informe a fileira:");
+                fileira = teclado.nextInt();
+                System.out.println("Informe a cadeira:");
+                cadeira = teclado.nextInt();
+                if(fileira >= 1 && fileira <= 8 && cadeira >= 1 && cadeira <= 6){
+                    if(cadeiras[fileira-1][cadeira-1] == ocupada){
+                        cadeiras[fileira-1][cadeira-1] = livre;
+                        ocupadas--;
+                        System.out.println("Reserva cancelada!");
+                    }else{
+                        System.out.println("Essa cadeira ja esta disponivel!");
+                    }
+                }else{
+                    System.out.println("Dados invalidos!");
+                }
+                break;
+
+            case 4:
+                float taxa = (ocupadas * 100.0f) / 48;
+                System.out.println("Taxa de ocupacao: "+taxa+"%");
+                break;
+
+            case 5:
+                System.out.println("Lugares disponiveis: "+(48-ocupadas));
+                break;
+
+            case 0:
+                System.out.println("Encerrando o programa...");
+                break;
+
+            default:
+                System.out.println("Opcao invalida!");
+        }
+
+    }while(opcao != 0);
+}
+
+	public static void main(String[] args) {
+		/*registroVendas();*/
+        /*controleVagas();*/
+        /*controleEstoque();*/
+        /*competicaoSaltos();*/
+        cinema();
+	}
+}
